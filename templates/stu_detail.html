@@ -1,0 +1,169 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Student Detail & Fee Slip</title>
+  <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f2f4f6;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      border-radius: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: rgb(255, 89, 0);
+    }
+
+    .label {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .yes {
+      color: green;
+      font-weight: 600;
+    }
+
+    .no {
+      color: red;
+      font-weight: 600;
+    }
+
+    .title {
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .fee-slip {
+      background-color: #fdfdfd;
+      border: 1px solid #ddd;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  {% if request.session.is_superuser %}
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-success text-center">✅ {{ message }}</div>
+  {% endfor %}
+  {% endif %}
+  {% endif %}
+
+  <div class="container mt-5 mb-5">
+    <div class="row">
+  {% if request.session.is_superuser %}
+      <div class="col-1"><a href="{% url 'View_stu' %}" class="btn btn-dark">← Back</a></div>
+      {% else %}
+      <div class="col-1 mx-md-4"><a href="{% url 'View_stu' %}" class="btn btn-dark">← Back</a></div>
+{% endif %}
+      <div class="col-10">
+        <div class="card shadow p-4">
+          <h3 class="text-center mb-4">🎓 Student Detail</h3>
+
+          <!-- Student Information -->
+          <div class="row justify-content-center">
+            <div class="col-md-12 col-lg-5 mb-3 justify-content-center">
+              <p><span class="label">Student Name:</span>&nbsp; {{student.student_name|title}}</p>
+              <p><span class="label">Father's Name:</span>&nbsp; {{student.student_father_name|title}}</p>
+              <p><span class="label">Mother's Name:</span> &nbsp;{{student.student_mother_name|title}}</p>
+              <p><span class="label">Date of Birth:</span>&nbsp; {{student.student_dob|date:"d-m-Y"}}</p>
+            </div>
+            <div class="col-md-12 mb-3 col-lg-5 justify-content-center">
+              <p><span class="label">Class:</span> {{student.student_class}}</p>
+              <p><span class="label">Admission Date:</span> {{student.stu_add_date|date:"d-m-Y"}}</p>
+              <p><span class="label">Next Fee Date:</span> <span class="yes">{{ next_fee_date }}</span></p>
+              {% if last_date != None %}
+              <p><span class="label">Last Fees Submission Date:</span> {{ last_date}}</p>
+              {% else %}
+              <p><span class="label">Last Fees Submission Date:</span> No Fees Submited </p>
+              {% endif %}
+            </div>
+
+          </div>
+
+          <!-- Conditional: Fees Submitted Section -->
+          <div class="fee-slip">
+            <h5 class="title">🧾 Fee Slip Details</h5>
+            <div class="table-responsive">
+              <table class="table table-bordered text-center">
+                <thead class="table-light">
+                  <tr>
+                    <th>Installment No.</th>
+                    <!-- <th>Installment Date</th> -->
+                    <th>Submission Date</th>
+                    <th>Amount Paid (₹)</th>
+                    <th>Fees Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  {% for inst in installments %}
+                  <tr>
+                    <td>{{ inst.installment_number }}</td>
+                    <td>{{ inst.paid_date|default:"-" }}</td>
+                    <td>₹ 500</td>
+                    <td>{% if inst.fee_status %}✅ Paid{% else %}❌ Unpaid{% endif %}</td>
+                  </tr>
+                  {% endfor %}
+
+                </tbody>
+              </table>
+            </div>
+            <!-- <div class="text-end mt-2">
+        <strong>Total Paid:</strong> ₹12,000
+      </div> -->
+          </div>
+
+          <!-- If fees not submitted, show this instead -->
+          <!-- 
+    <div class="alert alert-danger mt-4">
+      <strong>Note:</strong> Student has not submitted any fees yet. ❌
+    </div> 
+    -->
+
+        </div>
+      </div>
+      {% if request.session.is_superuser %}
+      <div class="col-1">
+        <a href="{% url 'stu_fees' request.session.id %}" class="btn btn-outline-primary">Collect Fees</a>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+  {% if request.session.is_superuser %}
+  <div class="container">
+    <div class="row justify-content-space-between">
+      <div class="col-3"></div>
+      <div class="col-3 mb-5"><a href="{% url 'edit_stu' request.session.id %}" class="btn btn-outline-primary">
+          Edit Student
+        </a></div>
+      <div class="col-2"></div>
+      <div class="col-3 mb-3 justify-content-end"><a href="{% url 'stu_delete' student.id %}"
+          class="btn btn-outline-danger"
+          onclick="return confirm(`Are you sure  delete {{student.student_name|title}}`);">
+          Delete Student
+        </a></div>
+
+      <div class="col-1"></div>
+    </div>
+  </div>
+  {% endif %}
+
+</body>
+
+</html>

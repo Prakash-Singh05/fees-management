@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}<title>{{title}}</title>{% endblock %}
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+    <script src="{% static 'js/min.js' %}"></script>
+</head>
+<style>
+    .nav-profile {
+      background-color:green;
+      color: white;
+      display: flex;
+      align-items: center;
+      font-size: 45px;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+
+    .navbar-brand img {
+      height: 140px;
+    }
+
+    @media (max-width: 991.98px) {
+      .main-nav {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .view-menu-btn {
+        display: none !important;
+      }
+    }
+  </style>
+<body>
+  
+    {% include "includes/main_header.html" %}
+
+    {% block content %}
+    <!-- write your content  -->
+     {% endblock %}
+
+
+
+     {% include "includes/main_footer.html" %}
+</body>
+
+</html>

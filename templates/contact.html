@@ -1,0 +1,129 @@
+{% extends 'base/base.html' %}
+  {% load static %}
+
+  {% block title %}{{contact}}{% endblock %}
+  
+  
+  {% block content %}
+  <style>
+    body {
+      background-color: #f9f9f9;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #fd0de5;
+    }
+
+    .contact-wrapper {
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border-radius: 12px;
+    }
+
+    .form-control:focus {
+      box-shadow: none;
+      border-color: #0d6efd;
+    }
+
+    .info-box {
+      background: green;
+      color: white;
+      padding: 30px;
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+
+    .info-box h5 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .info-item {
+      margin-bottom: 15px;
+    }
+
+    .info-item span {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background-color: #0d6efd;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+    }
+
+    @media (max-width: 768px) {
+      .info-box {
+        border-radius: 12px 12px 0 0;
+      }
+    }
+  </style>
+  
+  <section class="container py-5" style="margin-top: 100px !important;">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="row contact-wrapper overflow-hidden">
+          <!-- Left Info -->
+          <div class="col-md-4 info-box" data-aos="fade-right">
+            <h5>Contact Information</h5>
+            <div class="info-item">
+              📍 <strong>Address</strong>
+              <span>123 Education Lane, Smart City, India</span>
+            </div>
+            <div class="info-item">
+              📞 <strong>Phone</strong>
+              <span>+91 7088687716</span>
+            </div>
+            <div class="info-item">
+              📧 <strong>Email</strong>
+              <span>prakashps1105@gmail.com</span>
+            </div>
+            <div class="info-item">
+              ⏱ <strong>Hours</strong>
+              <span>Mon - Sat: 9:00 AM to 6:00 PM</span>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="col-md-8 p-4" data-aos="fade-left">
+            <h2 class="section-title mb-4">Get in Touch</h2>
+            <form method="post" action="#">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                <label for="name">Your Name</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+                <label for="email">Your Email</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                <label for="subject">Subject</label>
+              </div>
+              <div class="form-floating mb-4">
+                <textarea class="form-control" id="message" placeholder="Message" style="height: 150px;" required></textarea>
+                <label for="message">Message</label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 800 });
+  </script>
+
+  {% endblock %}

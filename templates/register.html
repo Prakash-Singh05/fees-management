@@ -1,0 +1,84 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{home}}{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 80px;">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-3">Create an Account</h3>
+          <form action="#" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="username" class="form-label">User name <span style="color: red;">*</span></label>
+              <input type="text" class="form-control" id="username" name="username" required
+                placeholder="Enter User Name">
+            </div>
+            <div class="row">
+              <div class="col-lg-6 col-12">
+                <!-- first Name -->
+                <div class="mb-3">
+                  <label for="fullname" class="form-label">First Name</label>
+                  <input type="text" class="form-control" id="f_name" name="f_name"
+                    placeholder="Enter Your First Name">
+                </div>
+              </div>
+              <div class="col-lg-6 col-12">
+                <!-- last name  -->
+                <div class="mb-3">
+                  <label for="fullname" class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="l_name" name="l_name" required
+                    placeholder="Enter Your Last Name">
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address <span style="color: red;">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" required
+                placeholder="Enter Your Email Address" autocomplete="off">
+            </div>
+            <!-- Phone -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number <span style="color: red;">*</span></label>
+              <input type="tel" class="form-control" id="phone" name="phone" required>
+            </div>
+            <!-- prifile image  -->
+             <div class="mb-3">
+              <label for="image" class="form-label">Select Your Profile Photo <span style="color: red;">*</span></label>
+              <input type="file" class="form-control" id="image" name="image" required>
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password <span style="color: red;">*</span></label>
+              <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <!-- Confirm Password -->
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" name="confirm_password" required>
+            </div>
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Register</button>
+
+            </div>
+            {% if messages %}
+            {% for msg in messages %}
+            <p style="color: red;"> {{msg.error}}</p>
+            {% endfor %}
+            {% endif %}
+            <div class="text-center mt-2">
+              <small>Already have an account? <a href="{% url 'login' %}">Login here</a></small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

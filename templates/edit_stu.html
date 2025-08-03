@@ -1,0 +1,71 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit student</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+</head>
+<body>
+    
+<div class="container">
+  <div class="row">
+    <div class="col-3"><a href="{% url 'stu_detail' student.id %}" class="btn btn-outline-dark my-5">← Back</a></div>
+    <div class="col-6 border p-3 rounded mt-5 shadow">
+<div class="form-container ">
+  <h3 class="form-title text-center">Update Student</h3>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Student Name <span class="required-star">*</span></label>
+      <input type="text" name="student_name" class="form-control" required value="{{student.student_name}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Father's Name <span class="required-star">*</span></label>
+      <input type="text" name="student_father_name" class="form-control" required value="{{student.student_father_name}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Mother's Name <span class="required-star">*</span></label>
+      <input type="text" name="student_mother_name" class="form-control" required value="{{student.student_mother_name}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date of Birth <span class="required-star">*</span></label>
+      <div class="input-group" onclick="document.getElementById('dob').focus()">
+        <input type="date" name="student_dob" id="dob" class="form-control" required value="{{student.student_dob|date:'Y-m-d'}}">
+      </div>
+    </div>
+
+  
+
+    <div class="mb-3">
+      <label class="form-label">Class <span class="required-star">*</span></label>
+      <input type="text" name="student_class" class="form-control" required value="{{student.student_class}}">
+    </div>
+
+    <!-- <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" name="is_fees" id="is_fees">
+        <label class="form-check-label" for="is_fees">
+          Fees Paid? <span class="required-star">*</span>
+        </label>
+      </div> -->
+
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary">Update Student</button>
+    </div>
+  </form>
+</div>
+
+    </div>
+    <div class="col-3 my-5 justify-content-end">
+      <a href="{% url 'View_stu' %}" class="btn btn-sm btn-outline-primary" style="font-size: 1.2em; font-weight: bold;">View Student →</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

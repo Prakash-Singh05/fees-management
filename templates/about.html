@@ -1,0 +1,164 @@
+{% extends 'base/base.html' %}
+  {% load static %}
+
+  {% block title %}{{home}}{% endblock %}
+  
+  
+  {% block content %}
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: #0d6efd;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      color: #0d6efd;
+    }
+
+    .img-preview {
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary {
+      background-color: #0d6efd;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+ <!-- Intro Section -->
+  <section class="container py-5 mt-5" style="margin-top: 100px !important;">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-up">
+        <h1 class="section-title">Smart & User-Friendly <span class="highlight">Fee Management</span></h1>
+        <p class="lead">
+          Developed by <strong>Prakash Singh</strong>, this system simplifies student fee tracking with modern tools for schools and colleges.
+          It’s secure, intuitive, and built with students and admins in mind.
+        </p>
+      </div>
+      <div class="col-md-6 text-center" data-aos="fade-left">
+        <img src="{% static 'images/img3.jpeg' %}" class="img-fluid img-preview" alt="Dashboard Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-white py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Key <span class="highlight">Features</span></h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="p-4 border rounded card-hover">
+            <div class="feature-icon mb-3">📋</div>
+            <h5>Student Registration</h5>
+            <p>Secure registration with personalized student profiles.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="p-4 border rounded card-hover">
+            <div class="feature-icon mb-3">🔐</div>
+            <h5>Secure Login</h5>
+            <p>Login system with authentication and role-based access.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="p-4 border rounded card-hover">
+            <div class="feature-icon mb-3">📅</div>
+            <h5>Installment Tracking</h5>
+            <p>Automatic fee installment schedule and reminders.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="p-4 border rounded card-hover">
+            <div class="feature-icon mb-3">🔍</div>
+            <h5>Real-Time Search</h5>
+            <p>Instant student lookup by name or registration ID.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="p-4 border rounded card-hover">
+            <div class="feature-icon mb-3">📊</div>
+            <h5>Smart Dashboard</h5>
+            <p>All fee details and student insights in one place.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="p-4 border rounded card-hover">
+            <div class="feature-icon mb-3">⚙️</div>
+            <h5>Admin Control</h5>
+            <p>Superuser access to manage users, data, and settings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <img src="{% static 'images/img1.jpeg' %}" class="img-fluid img-preview" alt="Student Profile">
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <h2 class="section-title">Why Choose <span class="highlight">This System?</span></h2>
+        <ul class="list-unstyled fs-5">
+          <li>✔️ Easy navigation for all users</li>
+          <li>✔️ Transparency in fee management</li>
+          <li>✔️ Personalized student data access</li>
+          <li>✔️ Time-saving for staff & admins</li>
+          <li>✔️ Secure and scalable architecture</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-light py-5 text-center">
+    <div class="container" data-aos="zoom-in">
+      <h2 class="section-title mb-3">Get Started Today!</h2>
+      <p class="mb-4">Empower your institution with a smarter way to manage student fees.</p>
+      <a href="{% url 'contact' %}" class="btn btn-primary btn-lg px-4">Try the Demo</a>
+    </div>
+  </section>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 800 });
+  </script>
+
+
+  {% endblock %}

@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}<title>{{title}}</title>{% endblock %}
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+    <script src="{% static 'js/min.js' %}"></script>
+</head>
+<style>
+    .step {
+        border-left: 4px solid #6a8d34;
+        padding-left: 15px;
+        margin-bottom: 2rem;
+    }
+
+    .step-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #6a8d34;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .step-content {
+        display: flex;
+        align-items: center;
+    }
+
+    .step h5 {
+        margin: 0;
+    }
+
+    @media (max-width: 576px) {
+        .step-content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .step-icon {
+            margin-bottom: 5px;
+        }
+    }
+</style>
+
+<body>
+  
+    {% include "includes/header.html" %}
+
+    {% block content %}
+    <!-- write your content  -->
+     {% endblock %}
+
+
+
+     {% include "includes/footer.html" %}
+</body>
+
+</html>

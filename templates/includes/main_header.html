@@ -1,0 +1,143 @@
+{% load static %}
+{% if request.session.is_superuser %}
+
+<style>
+  .active{
+  color: green !important;
+  font-weight: bold;
+}
+</style>
+<!-- Fixed Sticky Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-3 sticky-top shadow-sm">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- Left: Logo -->
+      <a class="navbar-brand" href="#">
+              <img src="{% static 'images/logo1.png' %}" alt="" height="140px">
+            </a>
+
+    <!-- Center: Desktop Nav | Mobile: View Menu -->
+    <div class="d-flex align-items-center">
+      <!-- Mobile View Menu Toggle -->
+      <button class="btn btn-primary view-menu-btn me-2" type="button" data-bs-toggle="collapse"
+        data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false"
+        aria-label="Toggle navigation">
+        View Menu
+      </button>
+
+      <!-- Center Nav for Desktop -->
+      <div class="collapse navbar-collapse justify-content-center main-nav">
+        <ul class="navbar-nav text-center">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'add_stu' %}active{% endif %}" href="{% url 'add_stu' %}">Add student</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'View_stu' %}active{% endif %}" href="{% url 'View_stu' %}">View Students </a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'user_acc' %}active{% endif %}" href="{% url 'user_acc' %}">Accounts</a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right: Logout (hidden on small devices) -->
+    <div class="d-none d-lg-block">
+      <a class="btn btn-outline-danger" href="{% url 'logout' %}"  onclick="return confirm(`Are You Want Logout`)">Logout</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Collapsible Mobile Menu -->
+<div class="collapse bg-light px-3 py-2 d-lg-none" id="mobileMenu">
+  <ul class="nav flex-column text-center">
+    <li class="nav-item mb-2">
+            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link {% if request.resolver_match.url_name == 'add_stu' %}active{% endif %}" href="{% url 'add_stu' %}">Add student</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link {% if request.resolver_match.url_name == 'View_stu' %}active{% endif %}" href="{% url 'View_stu' %}">View Students </a>
+          </li>
+           <li class="nav-item mb-2">
+            <a class="nav-link {% if request.resolver_match.url_name == 'user_acc' %}active{% endif %}" href="{% url 'user_acc' %}">Accounts</a>
+          </li>
+    <!-- Logout also visible here for mobile -->
+    <li class="nav-item mt-2">
+      <a class="btn btn-outline-danger w-100" href="{% url 'logout' %}"  onclick="return confirm(`Are You Want Logout`)">Logout</a>
+    </li>
+  </ul>
+</div>
+
+{% else %}
+<!-- Fixed Sticky Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-3 sticky-top shadow-sm">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- Left: Logo -->
+      <a class="navbar-brand" href="#">
+              <img src="{% static 'images/logo1.png' %}" alt="" height="140px">
+            </a>
+
+    <!-- Center: Desktop Nav | Mobile: View Menu -->
+    <div class="d-flex align-items-center">
+      <!-- Mobile View Menu Toggle -->
+      <button class="btn btn-primary view-menu-btn me-2" type="button" data-bs-toggle="collapse"
+        data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false"
+        aria-label="Toggle navigation">
+        View Menu
+      </button>
+
+      <!-- Center Nav for Desktop -->
+      <div class="collapse navbar-collapse justify-content-center main-nav">
+        <ul class="navbar-nav text-center">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'View_stu' %}active{% endif %}" href="{% url 'View_stu' %}">View My Fees </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">My Performance</a>
+          </li>
+          <li class="nav-item">
+            
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right: Logout (hidden on small devices) -->
+    <div class="d-none d-lg-block">
+      <a class="btn btn-outline-danger" href="{% url 'logout' %}"  onclick="return confirm(`Are You Want Logout`)">Logout</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Collapsible Mobile Menu -->
+<div class="collapse bg-light px-3 py-2 d-lg-none" id="mobileMenu">
+  <ul class="nav flex-column text-center">
+    <li class="nav-item mb-2">
+      <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+    </li>
+    <li class="nav-item mb-2">
+      <a class="nav-link {% if request.resolver_match.url_name == 'View_stu' %}active{% endif %}" href="{% url 'View_stu' %}">View My Fees</a>
+    </li>
+    <li class="nav-item mb-2">
+      <a class="nav-link" href="#">My Performance</a>
+    </li>
+    <!-- Logout also visible here for mobile -->
+    <li class="nav-item mt-2">
+      <a class="btn btn-outline-danger w-100" href="{% url 'logout' %}"  onclick="return confirm(`Are You Want Logout`)">Logout</a>
+    </li>
+  </ul>
+</div>
+
+{% endif %}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Collect Fee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<a href="{% url 'stu_detail' data.id%}" class="btn btn-outline-dark mt-3 mx-3">← Back</a>
+    <div class="container mt-5 p-4 bg-white shadow rounded">
+        <h3 class="text-primary mb-4">Collect Fee for <strong>{{ data.student_name|title }}</strong></h3>
+
+        <!-- Student Details (readonly) -->
+        <fieldset disabled>
+            <div class="row mb-3">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Student Name</label>
+                    <input type="text" class="form-control" value="{{ data.student_name|title }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Father's Name</label>
+                    <input type="text" class="form-control" value="{{ data.student_father_name|title }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mother Name</label>
+                    <input type="text" class="form-control" value="{{ data.student_mother_name|title }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Class</label>
+                    <input type="text" class="form-control" value="{{ data.student_class }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Admission Date</label>
+                    <input type="text" class="form-control" value="{{ data.stu_add_date }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Fee Paid Date</label>
+
+                    <input type="text" class="form-control"
+                        value="{% if last_date != None %} {{ last_date }} {% else %} No Fees Submited {% endif %}">
+                </div>
+
+            </div>
+        </fieldset>
+
+        <form method="POST" class="row g-3">
+            {% csrf_token %}
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Installment Number</label>
+                <input type="text" class="form-control" value="{{ inst.installment_number|add:'1' }}" readonly
+                    name="installment_number">
+            </div>
+            <div class="col-md-6 ">
+                <label class="form-label">Fee Installment Date <span class="required-star">*</span></label>
+                <div class="input-group" onclick="document.getElementById('fee_date').focus()">
+                    <input type="text" name="fee_installment_date" id="inst_date" class="form-control"
+                        value="{{ inst_date|date:'Y-m-d' }}" readonly>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Fee Collection Date <span class="required-star">*</span></label>
+                <div class="input-group" onclick="document.getElementById('fee_date').focus()">
+                    <input type="date" name="fee_collect_date" id="fee_date" class="form-control" required>
+                </div>
+            </div>
+            <div class="col-md-6 justify-content-center align-item-center mt-5 ml-5">
+                <input class="form-check-input" type="checkbox" name="is_fees" id="flexCheckDefault" required
+                    style="width: 25px; height: 25px;">
+                <label class="form-check-label ml-3 text-center" for="flexCheckDefault"
+                    style="font-size: 1.2em; margin-left: 10px;">
+                    Fees Submite Yes/No
+                </label>
+            </div>
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-success">Submit Fee</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

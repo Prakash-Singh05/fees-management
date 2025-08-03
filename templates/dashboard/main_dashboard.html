@@ -1,0 +1,317 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% block title %}<title>Dashboard</title>{% endblock %}
+  <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+  <script src="{% static 'js/min.js' %}"></script>
+</head>
+
+<body>
+  {% include "includes/main_header.html" %}
+  <style>
+    .nav-profile {
+      background-color: green;
+      color: white;
+      display: flex;
+      align-items: center;
+      font-size: 45px;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+
+    .navbar-brand img {
+      height: 140px;
+    }
+
+    @media (max-width: 991.98px) {
+      .main-nav {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .view-menu-btn {
+        display: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 250px;
+      background-color: yellowgreen;
+      color: white;
+      padding: 2rem 1rem;
+      overflow-y: auto;
+    }
+
+    .user-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: white;
+      color: #0d6efd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 auto 10px;
+      z-index: 999;
+    }
+
+    .username-text {
+      text-align: center;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    .li {
+      color: white;
+      font-weight: 500;
+      display: block;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      text-decoration: none;
+    }
+
+
+
+    .main-content {
+      margin-left: 250px;
+      padding: 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #0d6efd;
+    }
+
+    .card-stat {
+      transition: all 0.3s ease-in-out;
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-stat:hover {
+      transform: translateY(-5px);
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      background-color: #e7f1ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      color: #0d6efd;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 1rem;
+        display: none;
+      }
+
+      .main-content {
+        margin-left: 0;
+        margin-top: 0px;
+        padding: 1rem;
+      }
+    }
+
+    .dropdown-menu {
+      background-color: #0b5ed7;
+    }
+
+  
+
+    .dropdown-item:hover {
+      background-color: green;
+      color: #f9f9f9;
+      font-weight: bold
+    }
+  </style>
+
+  <!-- Left Sidebar -->
+  <div class="sidebar" style="margin-top: 160px !important;">
+    <!-- Superuser Avatar -->
+    <div class="user-avatar text-center">
+  <img src="{{ request.session.img }}" alt="User Avatar" 
+       class="rounded-circle shadow" 
+       width="120px" height="120px"
+       style="object-fit: cover; border: 3px solid #fff;">
+</div>
+    <div class="username-text" style="color: brown; font-size: 1.2em;">
+      {{ request.session.uname|title }}
+    </div>
+
+    <!-- Nav Menu -->
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link li {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+          href="{% url 'dashboard' %}">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link li  {% if request.resolver_match.url_name == 'View_stu' %}active{% endif %}"
+          href="{% url 'View_stu' %}"> Students </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link li {% if request.resolver_match.url_name == 'user_acc' %}active{% endif %}"
+          href="{% url 'user_acc' %}">Accounts</a>
+      </li>
+
+      <li><a href="#" class="nav-link li ">Settings</a></li>
+      <li> <a class="nav-link li " href="{% url 'logout' %}" onclick="return confirm(`Are You Want Logout`)"> Logout</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Right Side Content -->
+  <div class="main-content mb-1" style="margin-top: 20px !important;">
+    <h2 class="section-title mb-4"> Superuser Dashboard</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="card card-stat p-4">
+          <div class="d-flex align-items-center">
+            <div class="icon-box me-3">🎓</div>
+            <div>
+              <div class="stat-number">{{ student }}</div>
+              <div>Total Students</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card card-stat p-4">
+          <div class="d-flex align-items-center">
+            <div class="icon-box me-3">👥</div>
+            <div>
+              <div class="stat-number">{{ user }}</div>
+              <div>Total Users</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add More Stats if Needed -->
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-2"></div>
+            <div class="col-3">
+
+        <div class="container mt-2">
+
+          <table class="table table-hover table-bordered text-center align-middle">
+            <thead class="table-success">
+              <tr>
+                <th style="background-color: green; color: white;">Fees Submited Student</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in users %}
+              <tr>
+                <td>{{data.first_name|title}} {{data.last_name|title}}</td>
+               
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+<!-- === -->
+      <div class="col-3">
+        <div class="container mt-2">
+
+          <table class="table table-hover table-bordered text-center align-middle">
+            <thead class="">
+              <tr>
+                <th  style="background-color: darkorange; color: white;" >Superuser</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if fee_stu.fee_status %}
+              {% for data in fee_stu %}
+              <tr>
+                <td>{{data.student|title}}</td>
+              </tr>
+              {% endfor %}
+              {% endif %}
+           
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+
+      <!-- ==== -->
+       <div class="col-4">
+
+        <div class="container mt-2">
+
+          <table class="table table-hover table-bordered text-center align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>Users</th>
+                <th>Superuser</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in users %}
+              <tr>
+                <td>{{data.first_name|title}} {{data.last_name|title}}</td>
+                <td>{% if data.is_superuser %}
+                  <span class="text-success fs-5">Yes</span>
+                  {% else %}
+                  <span class="text-danger fs-5">No</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+              <tr>
+                <td> Total User: <span style="color: green; font-weight: bold; font-size: 1.2em;"> {{user}}</span> </td>
+                <td> Total Superuser: <span style="color: red; font-weight: bold; font-size: 1.2em;"> {{s_user}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
